@@ -14,8 +14,9 @@ return new class extends Migration
             $table->string('invoice_number', 30)->unique();
             $table->string('customer_name', 100);
             $table->decimal('total_price', 12, 2)->default(0);
-            $table->enum('status', ['menunggu_pembayaran', 'diproses', 'selesai', 'dibatalkan'])
-                  ->default('menunggu_pembayaran');
+            $table->string('payment_method', 30)->default('cash');
+            $table->string('payment_proof')->nullable();
+            $table->string('status', 30)->default('menunggu_pembayaran');
             $table->text('notes')->nullable();
             $table->timestamps();
         });

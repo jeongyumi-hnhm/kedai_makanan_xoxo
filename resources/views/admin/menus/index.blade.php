@@ -37,7 +37,12 @@
                         <tr>
                             <td class="ps-4">
                                 @if($menu->image)
-                                    <img src="{{ asset('storage/' . $menu->image) }}" alt="{{ $menu->name }}" class="rounded-3 object-fit-cover" width="54" height="54">
+                                    @php
+                                        $menuImgUrl = \Illuminate\Support\Str::startsWith($menu->image, ['http://', 'https://'])
+                                            ? $menu->image
+                                            : (\Illuminate\Support\Str::startsWith($menu->image, 'images/') ? asset($menu->image) : asset('storage/' . $menu->image));
+                                    @endphp
+                                    <img src="{{ $menuImgUrl }}" alt="{{ $menu->name }}" class="rounded-3 object-fit-cover" width="54" height="54">
                                 @else
                                     <div class="bg-light rounded-3 d-flex align-items-center justify-content-center text-muted" style="width: 54px; height: 54px;">
                                         <i class="bi bi-image"></i>

@@ -45,8 +45,13 @@
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Foto Menu</label>
                         @if($menu->image)
+                            @php
+                                $menuImgUrl = \Illuminate\Support\Str::startsWith($menu->image, ['http://', 'https://'])
+                                    ? $menu->image
+                                    : (\Illuminate\Support\Str::startsWith($menu->image, 'images/') ? asset($menu->image) : asset('storage/' . $menu->image));
+                            @endphp
                             <div class="mb-2">
-                                <img src="{{ asset('storage/' . $menu->image) }}" alt="{{ $menu->name }}" class="rounded-3 object-fit-cover" width="80" height="80">
+                                <img src="{{ $menuImgUrl }}" alt="{{ $menu->name }}" class="rounded-3 object-fit-cover" width="80" height="80">
                             </div>
                         @endif
                         <input type="file" name="image" class="form-control @error('image') is-invalid @enderror" accept="image/*">

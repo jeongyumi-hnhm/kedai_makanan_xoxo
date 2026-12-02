@@ -24,7 +24,7 @@ class ReportController extends Controller
         $totalTransactions = $payments->count();
 
         $cashTotal = $payments->where('payment_method', 'cash')->sum('amount_due');
-        $qrisTotal = $payments->where('payment_method', 'qris_dana')->sum('amount_due');
+        $qrisTotal = $payments->whereIn('payment_method', ['qris_dana', 'dana_statis'])->sum('amount_due');
 
         return view('admin.reports.index', compact(
             'payments',

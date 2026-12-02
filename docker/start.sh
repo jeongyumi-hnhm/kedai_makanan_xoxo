@@ -17,9 +17,13 @@ php artisan config:cache
 php artisan route:cache
 php artisan view:cache
 
-# Jalankan migrasi database otomatis (bisa dimatikan dengan RUN_MIGRATIONS=false)
+# Jalankan migrasi & seed awal otomatis (bisa dimatikan lewat env)
 if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
     php artisan migrate --force
+fi
+
+if [ "${RUN_SEED:-true}" = "true" ]; then
+    php artisan db:seed --force
 fi
 
 exec apache2-foreground
