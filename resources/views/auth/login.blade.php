@@ -224,7 +224,7 @@
                            name="email"
                            value="{{ old('email') }}"
                            class="form-control xoxo-input"
-                           placeholder="admin@kedaixoxo.com"
+                           placeholder="admin@xoxo.com"
                            required
                            autofocus>
                 </div>
